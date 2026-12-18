@@ -102,17 +102,17 @@ Update the Status column as you work.
 
 |---|------------------|------------|----------|----------|
 
-| 1 | Splash | Logo, loading bar | Main Menu (auto) | Planned |
+| 1 | Splash | Logo, loading bar | Main Menu (auto) | In Unity |
 
-| 2 | Main Menu | Title, Play, Settings, Quit | Game, Settings | Planned |
+| 2 | Main Menu       | Title, Play, Settings, Quit | Game, Settings | In Unity |
 
-| 3 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | Planned |
+| 3 | Settings        | Volume slider, music toggle, ?quality dropdown?, Back | Main Menu | In Unity |
 
-| 4 | Game HUD | Score, time, lives, Pause button | Pause, Game Over | Planned |
+| 4 | Game HUD        | Slider, Fire buttons, Pause button | Pause, Game Over | Planned |
 
-| 5 | Pause | Resume, Settings, Main Menu | Game, Settings, Main Menu | Planned |
+| 5 | Pause           | Resume,                    | Game,           | Planned |
 
-| 6 | Game Over / Win | Result, score, Restart, Main Menu | Game, Main Menu | Planned |
+| 6 | Game Over / Win | Result, Restart, Main Menu | Game, Main Menu | Planned |
 
 
 
@@ -134,7 +134,7 @@ At least 5 different effects across the project.
 
 | 2 | Title | Breathing | Always (loop) | DOScale + Yoyo | Done |
 
-| 3 | Splash bar | Fill, then punch | Scene start | DOFillAmount, DOPunchScale | Planned |
+| 3 | Splash bar | Fill, then punch | Scene start | DOFillAmount, DOPunchScale | In Unity |
 
 | 4 | Score text | Pop | Score changes | DOPunchScale | Planned |
 
@@ -146,13 +146,13 @@ At least 5 different effects across the project.
 
 (Filled in class on 17 December.)
 
-\- Tester: \[name]
+\- Tester: \[Kate] 
 
-\- What confused them:
+\- What confused them: Quit button did not work, there is no clue for controls whatsoever, no pause menu
 
-\- What they liked:
+\- What they liked: Liked the main menu style and buttons (different color shells)
 
-\- What I changed after the test:
+\- What I changed after the test: Quit button is functional, text cue for controls and pause menu
 
 
 

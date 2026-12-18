@@ -27,7 +27,7 @@ public class PlayerTank : MonoBehaviour
 
     void Update()
     {
-        if (game.State != TankGame.GameState.Playing) return;
+        if (game.State != TankGame.GameState.Playing || Time.timeScale == 0) return; // ended or paused
 
         transform.position += Vector3.forward * speed * Time.deltaTime;
 

@@ -1,11 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 // Placeholder gameplay scene. Builds the whole level at runtime:
 // a straight road, the player tank, a follow camera and the enemy spawns.
 // Win: reach the end of the road. Lose: run into an enemy tank blocking the road.
-// No UI: the result is shown by the tank stopping (and turning dark on a loss), then the level restarts.
+// On win/lose the matching EndPanel is shown.
 public class TankGame : MonoBehaviour
 {
     public enum GameState { Playing, Won, Lost }
@@ -17,7 +16,10 @@ public class TankGame : MonoBehaviour
     public Vector2 enemyGap = new Vector2(25f, 45f);   // distance between spawns (min, max)
     public float spawnAhead = 70f;                       // spawn when the player is this close
     public float enemyStartX = 35f;
-    public float restartDelay = 3f;
+
+    [Header("UI")]
+    public EndPanel winPanel;
+    public EndPanel losePanel;
 
     [Header("Camera")]
     public Vector3 cameraOffset = new Vector3(0f, 9f, -14f);
@@ -72,12 +74,9 @@ public class TankGame : MonoBehaviour
     void End(GameState result)
     {
         State = result;
-        Debug.Log(result == GameState.Won ? "TankGame: reached the end, you win!" : "TankGame: road blocked, you lose!");
         if (result == GameState.Lost) TankBuilder.Tint(playerParts, new Color(0.12f, 0.12f, 0.12f));
-        Invoke(nameof(Restart), restartDelay);
+        (result == GameState.Won ? winPanel : losePanel).Show();
     }
-
-    void Restart() => SceneManager.LoadScene(SceneManager.GetActiveScene().name);
 
     public EnemyTank FindEnemyNear(Vector3 pos, float radius)
     {
