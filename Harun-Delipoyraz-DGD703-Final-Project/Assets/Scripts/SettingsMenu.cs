@@ -23,8 +23,11 @@ public class SettingsMenu : MonoBehaviour
         volumeSlider.value = AudioListener.volume;
         volumeSlider.onValueChanged.AddListener(v => AudioListener.volume = v);
 
-        musicToggle.isOn = !music.mute;
-        musicToggle.onValueChanged.AddListener(on => music.mute = !on);
+        if (music) // the tank scene has no music
+        {
+            musicToggle.isOn = !music.mute;
+            musicToggle.onValueChanged.AddListener(on => music.mute = !on);
+        }
 
         qualityDropdown.ClearOptions();
         qualityDropdown.AddOptions(new List<string>(QualitySettings.names));
@@ -38,15 +41,16 @@ public class SettingsMenu : MonoBehaviour
         panel.gameObject.SetActive(true);
         panel.alpha = 0;
         window.localScale = Vector3.one * 0.8f;
-        panel.DOFade(1, 0.3f);
-        window.DOScale(1, 0.3f).SetEase(Ease.OutBack);
+        // SetUpdate(true) = also runs while the game is paused
+        panel.DOFade(1, 0.3f).SetUpdate(true);
+        window.DOScale(1, 0.3f).SetEase(Ease.OutBack).SetUpdate(true);
     }
 
     void Close()
     {
         panel.DOKill(); window.DOKill();
-        panel.DOFade(0, 0.15f);
-        window.DOScale(0.8f, 0.15f).SetEase(Ease.InBack)
+        panel.DOFade(0, 0.15f).SetUpdate(true);
+        window.DOScale(0.8f, 0.15f).SetEase(Ease.InBack).SetUpdate(true)
             .OnComplete(() => panel.gameObject.SetActive(false));
     }
 }

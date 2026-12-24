@@ -20,6 +20,7 @@ public class TankGame : MonoBehaviour
     [Header("UI")]
     public EndPanel winPanel;
     public EndPanel losePanel;
+    public KillCounter killCounter;
 
     [Header("Camera")]
     public Vector3 cameraOffset = new Vector3(0f, 9f, -14f);
@@ -89,7 +90,12 @@ public class TankGame : MonoBehaviour
         return null;
     }
 
-    public void RemoveEnemy(EnemyTank e) => enemies.Remove(e);
+    // Called when an enemy is destroyed.
+    public void RemoveEnemy(EnemyTank e)
+    {
+        enemies.Remove(e);
+        killCounter.AddKill();
+    }
 
     void SpawnEnemy(float z)
     {

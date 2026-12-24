@@ -1,18 +1,20 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 using DG.Tweening;
 
 public class PauseMenu : MonoBehaviour
 {
     public CanvasGroup panel;
     public RectTransform window;
-    public Button pauseButton, resumeButton;
+    public Button pauseButton, resumeButton, menuButton;
 
     void Start()
     {
         panel.gameObject.SetActive(false);
         pauseButton.onClick.AddListener(Pause);
         resumeButton.onClick.AddListener(Resume);
+        menuButton.onClick.AddListener(() => DOVirtual.DelayedCall(0.3f, ToMenu));
     }
 
     void Pause()
@@ -30,10 +32,15 @@ public class PauseMenu : MonoBehaviour
     void Resume()
     {
         Time.timeScale = 1;
-        pauseButton.transform.DOComplete(); // finish the pause button's punch that froze when we paused
         panel.DOKill(); window.DOKill();
         panel.DOFade(0, 0.15f);
         window.DOScale(0.8f, 0.15f).SetEase(Ease.InBack)
             .OnComplete(() => panel.gameObject.SetActive(false));
+    }
+
+    void ToMenu()
+    {
+        Time.timeScale = 1; // unpause, or the next scene starts frozen
+        SceneManager.LoadScene("MainMenuScene");
     }
 }

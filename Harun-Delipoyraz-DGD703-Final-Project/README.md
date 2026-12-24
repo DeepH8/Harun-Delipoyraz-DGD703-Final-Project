@@ -74,21 +74,21 @@ Reference resolution | 1920 × 1080, Match 0.5 |
 
 Assets/
 
-&#x20; Scenes/    Splash, MainMenu, Game
+&#x20; Scenes/    Splash, MainMenuScene, TankGameplay
 
 &#x20; Scripts/
 
-&#x20; Art/UI/
+&#x20; UI/
 
 &#x20; Fonts/
 
-&#x20; Prefabs/
+&#x20; Audio/
 
 
 
-\- Scenes in Build order: 0 Splash/Loading· 1 MainMenu · 2 Game
+\- Scenes in Build order: 0 Splash · 1 MainMenuScene · 2 TankGameplay
 
-\- Naming: PascalCase, no spaces, no Turkish characters (e.g. `UI\_Button\_Play.png`, `PauseMenu.cs`)
+\- Naming: PascalCase, no spaces, no Turkish characters (e.g. `PlayButton.png`, `PauseMenu.cs`)
 
 
 
@@ -106,13 +106,13 @@ Update the Status column as you work.
 
 | 2 | Main Menu       | Title, Play, Settings, Quit | Game, Settings | In Unity |
 
-| 3 | Settings        | Volume slider, music toggle, ?quality dropdown?, Back | Main Menu | In Unity |
+| 3 | Settings        | Volume slider, music toggle, quality dropdown, Back | Main Menu, Pause | In Unity |
 
-| 4 | Game HUD        | Slider, Fire buttons, Pause button | Pause, Game Over | Planned |
+| 4 | Game HUD        | Controls (arrows, shells 1-4), kill count, Pause button | Pause, Game Over / Win | In Unity |
 
-| 5 | Pause           | Resume,                    | Game,           | Planned |
+| 5 | Pause           | Resume, Settings, Main Menu | Game, Settings, Main Menu | In Unity |
 
-| 6 | Game Over / Win | Result, Restart, Main Menu | Game, Main Menu | Planned |
+| 6 | Game Over / Win | Result, Play Again, Main Menu | Game, Main Menu | In Unity |
 
 
 
@@ -130,15 +130,15 @@ At least 5 different effects across the project.
 
 |---|----------|---------|-----------|---------------|----------|
 
-| 1 | Main Menu buttons | Punch scale | Click | DOPunchScale | Done |
+| 1 | All buttons | Punch scale | Click | DOPunchScale | Done |
 
 | 2 | Title | Breathing | Always (loop) | DOScale + Yoyo | Done |
 
-| 3 | Splash bar | Fill, then punch | Scene start | DOFillAmount, DOPunchScale | In Unity |
+| 3 | Splash bar | Fill, then punch | Scene start | DOFillAmount, DOPunchScale | Done |
 
-| 4 | Score text | Pop | Score changes | DOPunchScale | Planned |
+| 4 | Kill count | Turns red and grows, then settles | Enemy killed | DOColor, DOScale | Done |
 
-| 5 | Game Over panel | Scale in + fade | Game ends | DOScale, DOFade | Planned |
+| 5 | Win, Lose, Pause, Settings panels | Scale in + fade | Panel opens | DOScale, DOFade | Done |
 
 
 
@@ -158,13 +158,12 @@ At least 5 different effects across the project.
 
 10\. AI Use
 
-Which AI tools did you use and for what? (e.g. "ChatGPT for a DOTween error", "Midjourney for the background")  
-
-Write "None" if you didn't use any.
+Created UI images and scripts with Claude. Help on layout
 
 
 
 11\. Credits \& Licences
 
-Every font, image, icon, sound or asset you didn't make yourself, with its link and licence.
+https://www.youtube.com/watch?v=xsdWibwQdZE
+https://www.fontspace.com/martius-font-f137510
 
